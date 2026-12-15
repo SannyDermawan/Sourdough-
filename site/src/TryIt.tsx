@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import Guestbook from '../../starter/apps/guestbook';
 import { Code } from './Code';
+import { accent } from './config';
 import type { TemplateSource } from './useTemplate';
+import { SectionHead } from './SectionHead';
 
 /** What the key lines of Sign do, in order. */
 const STEPS = [
@@ -38,16 +40,15 @@ export function TryIt({ source }: { source: TemplateSource }) {
 
   return (
     <section id="try" className="shell py-24 md:py-32">
-      <h2 className="h2">Sign the guestbook</h2>
-      <p className="mt-4 max-w-[560px] text-lg leading-7 text-soft">
+      <SectionHead kicker="Try it" title="Sign the guestbook">
         This app is live on Gno.land. Write something and watch the contract code that handles it.
-      </p>
-      <div className="mt-10 grid overflow-hidden rounded-3xl border border-line bg-panel lg:grid-cols-2">
+      </SectionHead>
+      <div className="mt-10 grid overflow-hidden glass rounded-3xl border lg:grid-cols-2">
         <div className="min-h-[480px] min-w-0 p-5 md:p-8">
           {pkgPath ? (
             <Guestbook
               key={pkgPath + network.id}
-              config={{ title: 'Guestbook', accent: '#FF7A1A', network: network.id, pkgPath }}
+              config={{ title: 'Guestbook', accent: accent(), network: network.id, pkgPath }}
               snapshot={snapshot}
               onAction={(name) => name === 'Sign' && setStep(0)}
             />

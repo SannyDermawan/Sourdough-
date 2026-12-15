@@ -26,7 +26,7 @@ export function CopyCommand({ command, className = '', wrap = false }: { command
   }
 
   return (
-    <div className={`flex min-w-0 rounded-2xl border border-line-strong bg-panel pl-4 ${wrap ? 'items-start py-1' : 'h-12 items-center'} ${className}`}>
+    <div className={`flex min-w-0 rounded-2xl glass border pl-4 ${wrap ? 'items-start py-1' : 'h-12 items-center'} ${className}`}>
       <code
         ref={text}
         tabIndex={0}

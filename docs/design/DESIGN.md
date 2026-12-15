@@ -1,56 +1,65 @@
 # Sourdough design
 
-**Thesis.** One dark loaf, three slices, three live apps. A slice lifts out, and the app is yours. The loaf is the only
-spectacle; everything else is quiet, black and usable.
+**Thesis.** Standing under a clear night sky: one wide Milky Way photo with a mountain ridge, a centered headline, and
+three small cards that open the three live apps. The sky is the only spectacle; everything on top of it is quiet glass
+and readable text.
 
 A visitor understands the product in 10 seconds, has tried it in 30, and has seen on-chain proof within 2 minutes.
+
+**Change from the PDF.** The PDF's hero was a 3D loaf with three slices. The owner replaced it with a photographic night
+sky (their reference was a Milky Way over mountains) and dropped the loaf because it did not explain the project. The
+three slices became three labelled cards under the headline, so the hero still points straight at the three apps.
 
 ## Tokens
 
 | Group | Values |
 |---|---|
-| Background | `#000000` page, `#0A0A0A` panel, `#111113` raised, `#18181B` control |
-| Border | `#212225`, strong `#303236` |
-| Text | `#F0F0F0`, secondary `#A1A4A5`, muted `#7C8083` |
-| Accent | `#FF7A1A`, hover `#FF9345`, text on accent `#0A0A0A` |
+| Background | `#060914` page, `#0A0E1D` panel, `#0F1426` raised, `#161C33` control |
+| Border | `#1C2340`, strong `#2A3356` |
+| Text | `#F1F4FB`, secondary `#A4ADC4`, muted `#7A84A0` |
+| Accent | `#5B9BFF`, hover `#7FB2FF`, text on accent `#0A0A0A` |
+| Galaxy tints | violet `#A98BFF`, pink `#F08BD6`, used only in the gradient headline phrase and soft card glows |
 | Status | success `#3DD68C`, waiting `#F5B83D`, failed `#FF6369`, always with text or an icon |
-| Radius | button 16, panel 24, card 16, control 8 |
-| Space | multiples of 4; sections 160 to 200 desktop, 96 phone; content 1232; margin 24, phone 20 |
+| Glass | panel `rgb(10 14 31 / 0.74)`, border `rgb(160 170 255 / 0.14)`, faint violet shadow below |
+| Radius | button full, panel 24, card 14 to 16, control 8 |
+| Space | multiples of 4; sections 96 to 128; content 1232; margin 24, phone 20 |
 
-Accent is allowed in three places only: one headline phrase, the primary button, and a success moment.
-Never use cream, beige or off-white backgrounds, purple gradients, general glow, emoji icons, or cards inside cards.
+Every panel that sits on the sky uses the glass treatment, so text never sits directly on the bright band.
 
 ## Type
 
-Self-hosted, SIL OFL: Instrument Serif for the hero, Geist for UI and headings, Geist Mono for code only.
+Self-hosted, SIL OFL, via Fontsource: Geist for the hero and section headings (matching the headline font of the owner's
+reference site), Inter for UI and body, JetBrains Mono for code, commands and small labels.
 
 | Role | Desktop | Phone |
 |---|---|---|
-| H1 serif 400, -0.96 px | 96/96 | 52/54 |
-| H2 400, -2.8 px (phone -1.4 px) | 56/64 | 36/42 |
-| H3 400 | 20/26 | 20/26 |
+| Hero H1, Geist 600, -0.04 em, white to `#B9A6FF` fill | 84 / 1.04 | 46 / 1.04 |
+| Section H2, Geist 600, -0.04 em | 54 / 1.06 | 36 / 1.06 |
+| Kicker above each H2, mono, upper case, 0.12 em, accent | 12/16 | 12/16 |
 | Lead | 18/28 | 18/28 |
 | Body | 16/24 | 16/24 |
-| Code | 14/20 | 14/20 |
+| Code | 13 to 14/20 | 13/20 |
 
 ## Landing
 
 ```
-desktop                                    phone
-[mark]   Templates How GitHub  [net][wallet] [mark]        [menu]
-                                              [ loaf, 240 high ]
-Copy a live app.          /  /  /             Copy a live app.
-Make it yours.           | loaf  |            Make it yours.
-One sentence.            |3 slices|           One sentence.
-[Try it now] [command]    \  \  \             [Try it now]
-                                              [command]
+desktop and phone (all centered)
+[mark]   Templates Guestbook Poll Members GitHub   [net][wallet]
+                 GNO.LAND TEMPLATES · TRY · VERIFY · COPY
+                         Copy a live app.
+                          Make it yours.
+                          One sentence.
+                          ( TRY IT NOW )
+                          [ command ]
+        ~~~~~~~~~~~~ mountain ridge ~~~~~~~~~~~~
+      [Guestbook]       [Poll]        [Members]
 ```
 
-Left aligned from x 168 at 1440. The loaf occupies about 648x550 on the right.
+The hero fills the first screen. Phones get a separate tall crop of the sky so it stays sharp.
 
 | Section | The one interaction | What it explains |
 |---|---|---|
-| Hero | Point at a slice: it lifts, its edge lights, its name and live count appear. Click opens it | Three real apps |
+| Hero | Three cards with live counts open each template | Three real apps |
 | Try it | Sign the guestbook; the handling Gno lines light up | The app is its code |
 | Make it yours | Edit name, title, accent; preview and command update while typing | What you get |
 | How it works | Sticky panel: Live on-chain, Copied, Yours. Steps are also clickable | Where files go |
@@ -58,12 +67,21 @@ Left aligned from x 168 at 1440. The loaf occupies about 648x550 on the right.
 | Verify | Verify now fetches and hashes each file | Proof |
 | Close | Copy the command | Next step |
 
-Phone: the loaf is a still image with three tappable slice names. How it works becomes three ordinary steps. Wallet
-actions are explained as desktop-only until Adena mobile support is verified.
+Below the hero the same sky stays behind the page, dimmed to 45 percent under a dark gradient, so sections read as the
+same night. How it works becomes three ordinary steps on phones. Wallet actions are explained as desktop-only until Adena
+mobile support is verified.
+
+## The sky image
+
+The sky is not a photo of a real place and is not copied from any site. It is generated by
+[site/scripts/make-sky.py](../../site/scripts/make-sky.py) with numpy and Pillow: layered noise for the band and dust
+lanes, about a million small stars crowded into the band, a few bright stars, and two mountain ridges. Run
+`python3 -I scripts/make-sky.py` (and again with `tall`) from `site/` to rebuild `public/sky-2400.webp`,
+`public/sky-1280.webp` and `public/sky-phone.webp`. The three files total under 650 KB.
 
 ## Gallery and template page
 
-`/templates`: large left heading, three 448 px columns with 24 px gaps, 235 px preview, title, one sentence. One column on phones.
+`/templates`: centered heading with a kicker, three 448 px columns with 24 px gaps, 235 px preview, title, one sentence. One column on phones.
 
 `/templates/:slug`: toolbar in this order: Preview and Code tabs, name, desktop/tablet/phone, reload, copy command.
 Below it, the running app. Code shows the file list and highlighted source read from the chain. A narrow side panel lists
@@ -93,14 +111,12 @@ Easing is `cubic-bezier(0.4, 0, 0.2, 1)` unless stated.
 | Hover | colour only, 150 to 200 ms |
 | Tab or size change | 220 ms, no layout shift |
 | Section entry | opacity and 16 px, 600 ms, once |
-| Loaf entry | scale 0.7 to 1 with opacity, 1000 ms, after the text |
-| Loaf idle | slow rotation; the render loop stops off screen |
-| Loaf pointer | tilt up to 8 degrees, damped, eases back when the pointer leaves |
-| Slice hover | lifts along its normal, edge turns accent, 200 ms |
+| Sky drift | the sky and two star layers move a few pixels at different speeds while scrolling |
+| Twinkle | two sparse star layers fade slowly |
 | Verify success | one tick per file, then one short accent sweep |
 
-Hero text and buttons never wait for the 3D bundle. The page never takes over scrolling or the cursor. With
-`prefers-reduced-motion`, rotation, tilt, reveals and the sticky sequence are removed and all content stays visible.
+The hero image loads with high priority and nothing waits on script. The page never takes over scrolling or the cursor.
+With `prefers-reduced-motion`, drift, twinkle, reveals and the sticky sequence are removed and all content stays visible.
 
 ## Quality floor
 
@@ -109,6 +125,6 @@ Phone Lighthouse: Performance 85+, Accessibility 95+. LCP under 2.5 s, CLS under
 
 ## Where the PRD overrides general design advice
 
-- One accent phrase in the headline stays, because the PRD specifies it.
+- One gradient phrase in the closing headline stays, as the one accent phrase the PRD specifies.
 - Section reveals stay, limited to one 16 px entry per section.
-- Near-black surfaces stay, because the palette is fixed.
+- Near-black surfaces stay under the glass, so contrast holds over the bright sky.

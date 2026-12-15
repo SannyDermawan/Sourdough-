@@ -1,22 +1,23 @@
 @import 'tailwindcss';
-@import '@fontsource/instrument-serif/400.css';
 @import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
 @theme {
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --color-panel: #0a0a0a;
-  --color-raised: #111113;
-  --color-control: #18181b;
-  --color-line: #212225;
-  --color-line-strong: #303236;
-  --color-ink: #f0f0f0;
-  --color-soft: #a1a4a5;
-  --color-muted: #7c8083;
-  --color-oven: #ff7a1a;
-  --color-oven-hover: #ff9345;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-page: #060914;
+  --color-panel: #0a0e1d;
+  --color-raised: #0f1426;
+  --color-control: #161c33;
+  --color-line: #1c2340;
+  --color-line-strong: #2a3356;
+  --color-ink: #f1f4fb;
+  --color-soft: #a4adc4;
+  --color-muted: #7a84a0;
+  --color-oven: #5b9bff;
+  --color-oven-hover: #7fb2ff;
   --color-good: #3dd68c;
   --color-wait: #f5b83d;
   --color-bad: #ff6369;
@@ -26,7 +27,9 @@
 
 @layer base {
   html {
-    background: #000;
+  overflow-x: clip;
+    background: var(--color-page);
+    color-scheme: dark;
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-padding-top: 80px;
@@ -61,25 +64,116 @@
   }
 }
 
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 @utility h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
   font-size: 36px;
-  line-height: 42px;
-  letter-spacing: -1.4px;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   @media (min-width: 768px) {
-    font-size: 56px;
-    line-height: 64px;
-    letter-spacing: -2.8px;
+    font-size: 54px;
   }
 }
 
-@keyframes loaf-in {
+/* Display headings use Geist at semibold with tight tracking. */
+.font-serif {
+  font-weight: 600;
+  letter-spacing: -0.04em !important;
+}
+
+/* Cards float over the galaxy: dark enough to read on, clear enough to let the band show through. */
+@utility glass {
+  background: rgb(10 14 31 / 0.74);
+  border-color: rgb(160 170 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 30px 80px -40px rgb(139 92 255 / 0.45);
+}
+
+/* Highlighted words take the colors of the Milky Way. */
+@utility text-galaxy {
+  background: linear-gradient(90deg, #7fb2ff 0%, #a98bff 55%, #f08bd6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The main button glows like a star. */
+@utility glow {
+  box-shadow: 0 0 32px -6px rgb(91 155 255 / 0.75);
+}
+
+/* Big headlines: Geist semibold, tight, with a soft white to violet fill like starlight. */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  background: linear-gradient(135deg, #ffffff 30%, #e4ebff 60%, #b9a6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgb(150 180 255 / 0.25));
+}
+
+/* Darkens the sky where the words sit and blends its lower edge into the page. */
+.hero-scrim {
+  background:
+    radial-gradient(48% 42% at 50% 45%, rgb(6 9 20 / 0.42), transparent 80%),
+    linear-gradient(to bottom, rgb(6 9 20 / 0.55), transparent 22%, transparent 70%, var(--color-page) 100%);
+}
+
+/* Depth: each sky layer drifts a different amount as the page scrolls. */
+.drift-1 {
+  transform-origin: top;
+  transform: translate3d(0, calc(var(--drift, 0) * -0.012px), 0) scale(1.1);
+}
+.drift-2 {
+  transform: translate3d(0, calc(var(--drift, 0) * -0.05px), 0);
+}
+.drift-3 {
+  transform: translate3d(0, calc(var(--drift, 0) * -0.1px), 0);
+}
+
+
+.twinkle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 9999px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.twinkle-a {
+  box-shadow: 487px 1114px 0 0.5px rgba(220,232,255,0.9), 757px 970px 0 0.5px rgba(220,232,255,0.9), 1240px 26px 0 1px rgba(220,232,255,0.9), 531px 1128px 0 0.5px rgba(220,232,255,0.9), 392px 963px 0 1px rgba(220,232,255,0.9), 813px 308px 0 0.5px rgba(220,232,255,0.9), 1300px 310px 0 1px rgba(220,232,255,0.9), 1518px 31px 0 0.5px rgba(220,232,255,0.9), 326px 87px 0 1px rgba(220,232,255,0.9), 1597px 63px 0 1px rgba(220,232,255,0.9), 968px 793px 0 1px rgba(220,232,255,0.9), 808px 1181px 0 1px rgba(220,232,255,0.9), 1916px 274px 0 1px rgba(220,232,255,0.9), 199px 73px 0 0.5px rgba(220,232,255,0.9), 1013px 444px 0 1px rgba(220,232,255,0.9), 1376px 893px 0 1px rgba(220,232,255,0.9), 862px 1038px 0 1px rgba(220,232,255,0.9), 1175px 718px 0 1px rgba(220,232,255,0.9), 1196px 475px 0 1px rgba(220,232,255,0.9), 1396px 58px 0 1px rgba(220,232,255,0.9), 1240px 334px 0 1px rgba(220,232,255,0.9), 1109px 1171px 0 0.5px rgba(220,232,255,0.9), 1461px 432px 0 1px rgba(220,232,255,0.9), 583px 254px 0 0.5px rgba(220,232,255,0.9), 987px 990px 0 0.5px rgba(220,232,255,0.9), 704px 136px 0 1px rgba(220,232,255,0.9), 1837px 308px 0 0.5px rgba(220,232,255,0.9), 601px 874px 0 1px rgba(220,232,255,0.9), 1787px 243px 0 0.5px rgba(220,232,255,0.9), 1239px 92px 0 1px rgba(220,232,255,0.9), 1471px 1200px 0 1px rgba(220,232,255,0.9), 1128px 571px 0 0.5px rgba(220,232,255,0.9), 73px 634px 0 0.5px rgba(220,232,255,0.9), 157px 221px 0 0.5px rgba(220,232,255,0.9), 404px 835px 0 1px rgba(220,232,255,0.9), 1250px 539px 0 0.5px rgba(220,232,255,0.9), 1412px 86px 0 1px rgba(220,232,255,0.9), 642px 737px 0 0.5px rgba(220,232,255,0.9), 1836px 773px 0 1px rgba(220,232,255,0.9), 942px 1065px 0 1px rgba(220,232,255,0.9);
+}
+.twinkle-b {
+  box-shadow: 1318px 1145px 0 0.5px rgba(220,232,255,0.9), 1270px 1038px 0 1px rgba(220,232,255,0.9), 883px 486px 0 1px rgba(220,232,255,0.9), 895px 528px 0 1px rgba(220,232,255,0.9), 1123px 694px 0 0.5px rgba(220,232,255,0.9), 1614px 850px 0 1px rgba(220,232,255,0.9), 41px 771px 0 0.5px rgba(220,232,255,0.9), 123px 680px 0 1px rgba(220,232,255,0.9), 722px 722px 0 1px rgba(220,232,255,0.9), 1511px 1002px 0 0.5px rgba(220,232,255,0.9), 1207px 124px 0 0.5px rgba(220,232,255,0.9), 756px 514px 0 1px rgba(220,232,255,0.9), 611px 655px 0 0.5px rgba(220,232,255,0.9), 745px 379px 0 1px rgba(220,232,255,0.9), 1552px 756px 0 1px rgba(220,232,255,0.9), 615px 772px 0 0.5px rgba(220,232,255,0.9), 1581px 55px 0 0.5px rgba(220,232,255,0.9), 634px 1024px 0 0.5px rgba(220,232,255,0.9), 1338px 551px 0 0.5px rgba(220,232,255,0.9), 671px 383px 0 1px rgba(220,232,255,0.9), 1330px 198px 0 0.5px rgba(220,232,255,0.9), 1230px 659px 0 1px rgba(220,232,255,0.9), 1382px 459px 0 1px rgba(220,232,255,0.9), 1658px 346px 0 0.5px rgba(220,232,255,0.9), 689px 446px 0 1px rgba(220,232,255,0.9), 554px 460px 0 0.5px rgba(220,232,255,0.9), 69px 1084px 0 0.5px rgba(220,232,255,0.9), 645px 1177px 0 0.5px rgba(220,232,255,0.9), 1768px 570px 0 1px rgba(220,232,255,0.9), 1653px 175px 0 1px rgba(220,232,255,0.9), 1207px 265px 0 1px rgba(220,232,255,0.9), 597px 1061px 0 1px rgba(220,232,255,0.9), 951px 709px 0 1px rgba(220,232,255,0.9), 594px 859px 0 1px rgba(220,232,255,0.9), 72px 846px 0 0.5px rgba(220,232,255,0.9), 408px 9px 0 1px rgba(220,232,255,0.9), 1705px 1044px 0 1px rgba(220,232,255,0.9), 1144px 454px 0 0.5px rgba(220,232,255,0.9), 1526px 935px 0 1px rgba(220,232,255,0.9), 1113px 698px 0 0.5px rgba(220,232,255,0.9);
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+@keyframes twinkle {
   from {
-    opacity: 0;
-    transform: scale(0.7);
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.9;
   }
 }
-.loaf-in {
-  animation: loaf-in 1000ms ease-in-out;
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+  }
 }
 
 .code .k {

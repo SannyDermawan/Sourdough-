@@ -25,6 +25,10 @@ export function copyCommand(slug: string, network = 'onyx-1', { folder, title, a
   const parts = ['npx', `github:${REPO}`, 'new', slug, folder || `my-${slug}`];
   if (network !== 'onyx-1') parts.push('--network', network);
   if (title) parts.push('--title', `"${title}"`);
-  if (accent && accent.toUpperCase() !== '#FF7A1A') parts.push('--accent', `"${accent.toUpperCase()}"`);
+  if (accent && accent.toUpperCase() !== '#5B9BFF') parts.push('--accent', `"${accent.toUpperCase()}"`);
   return parts.join(' ');
 }
+
+/** The site's accent color, read from the stylesheet so code and CSS never disagree. */
+export const accent = () =>
+  getComputedStyle(document.documentElement).getPropertyValue('--color-oven').trim().toUpperCase() || '#5B9BFF';

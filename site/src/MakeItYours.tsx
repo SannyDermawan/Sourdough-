@@ -2,8 +2,9 @@ import { useState, type CSSProperties } from 'react';
 import { copyCommand, templates } from './config';
 import { CopyCommand } from './Copy';
 import { useNetwork } from './network';
+import { SectionHead } from './SectionHead';
 
-const COLORS = ['#FF7A1A', '#3DD68C', '#5EB1FF', '#F5B83D', '#E879F9', '#F0F0F0'];
+const COLORS = ['#5B9BFF', '#A98BFF', '#F08BD6', '#38C8DC', '#3DD68C', '#F1F4FB'];
 /** Characters that would need escaping in a shell are left out of the title. */
 const cleanTitle = (text: string) => text.replace(/["'`$\\]/g, '').slice(0, 60);
 const cleanFolder = (text: string) => text.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
@@ -19,11 +20,10 @@ export function MakeItYours() {
 
   return (
     <section className="shell py-24 md:py-32">
-      <h2 className="h2">Make it yours</h2>
-      <p className="mt-4 max-w-[560px] text-lg leading-7 text-soft">
+      <SectionHead kicker="Customize" title="Make it yours">
         Pick a template, a name and a color. The command below copies the verified code with your choices already in it.
-      </p>
-      <div className="mt-10 grid gap-8 rounded-3xl border border-line bg-panel p-5 md:p-8 lg:grid-cols-[400px_1fr]">
+      </SectionHead>
+      <div className="mt-10 grid gap-8 glass rounded-3xl border p-5 md:p-8 lg:grid-cols-[400px_1fr]">
         <div className="grid content-start gap-6">
           <fieldset>
             <legend className="text-sm text-soft">Template</legend>
@@ -78,7 +78,7 @@ export function MakeItYours() {
           <div
             aria-label="Preview of your copy"
             style={{ '--accent': accent } as CSSProperties}
-            className="flex-1 rounded-[14px] border border-line bg-black p-5 md:p-8"
+            className="flex-1 rounded-[14px] border border-line bg-panel p-5 md:p-8"
           >
             <p className="text-sm text-soft">{folder || `my-${slug}`}/web</p>
             <h3 className="mt-6 font-serif text-[40px] leading-[44px] tracking-[-0.8px]">{shownTitle}</h3>

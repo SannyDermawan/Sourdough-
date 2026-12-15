@@ -3,7 +3,7 @@ import Guestbook from '../../starter/apps/guestbook';
 import Members from '../../starter/apps/members';
 import Poll from '../../starter/apps/poll';
 import { Code } from './Code';
-import { copyCommand, templates } from './config';
+import { accent, copyCommand, templates } from './config';
 import { CopyCommand } from './Copy';
 import { CheckIcon, DesktopIcon, PhoneIcon, ReloadIcon, TabletIcon } from './icons';
 import { navigate, useUrl } from './router';
@@ -40,7 +40,8 @@ export function TemplatePage({ slug }: { slug: Slug }) {
 
   return (
     <main className="shell pt-10 pb-24 md:pt-16 md:pb-40">
-      <h1 className="h2">{info.name}</h1>
+      <p className="label text-oven">Template</p>
+      <h1 className="h2 mt-3">{info.name}</h1>
       <p className="mt-3 text-lg leading-7 text-soft">{info.summary}</p>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -82,7 +83,7 @@ export function TemplatePage({ slug }: { slug: Slug }) {
       </div>
 
       <div className="mt-4 grid items-start gap-8 lg:grid-cols-[1fr_288px]">
-        <div id="view" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 overflow-hidden lg:min-h-[640px] rounded-[14px] border border-white/10 bg-panel">
+        <div id="view" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 overflow-hidden lg:min-h-[640px] glass rounded-[14px] border">
           {tab === 'code' ? (
             <Files source={source} />
           ) : (
@@ -90,7 +91,7 @@ export function TemplatePage({ slug }: { slug: Slug }) {
               {template.entry ? (
                 <App
                   key={`${network.id}-${version}`}
-                  config={{ title: info.name, accent: '#FF7A1A', network: network.id, pkgPath: template.entry.path }}
+                  config={{ title: info.name, accent: accent(), network: network.id, pkgPath: template.entry.path }}
                   snapshot={snapshot}
                 />
               ) : (
@@ -144,7 +145,7 @@ export function Proof({ source: { template, network, reload }, estimate }: { sou
   const { entry, hash, checks, expected, state, height } = template;
   const matches = hash === entry?.hash;
   return (
-    <aside aria-label="On-chain proof" className="text-sm leading-5">
+    <aside aria-label="On-chain proof" className="glass rounded-[14px] border p-5 text-sm leading-5">
       <h2 className="text-xl leading-[26px]">On-chain proof</h2>
       <dl className="mt-4 grid gap-4">
         <Fact name="Network">{network.name}{height > 0 && `, block ${height}`}</Fact>

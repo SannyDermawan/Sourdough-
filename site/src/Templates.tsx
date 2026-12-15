@@ -3,6 +3,7 @@ import { readJSON } from '../../starter/web/src/chain.js';
 import { templates } from './config';
 import { Link } from './router';
 import type { TemplateSource } from './useTemplate';
+import { SectionHead } from './SectionHead';
 
 type Sources = Record<string, TemplateSource>;
 const short = (address: string) => `${address.slice(0, 8)}...${address.slice(-4)}`;
@@ -75,10 +76,9 @@ function Preview({ slug, source }: { slug: string; source: TemplateSource }) {
 export function TemplateCards({ sources }: { sources: Sources }) {
   return (
     <section className="shell py-24 md:py-32">
-      <h2 className="h2">Three templates, all live</h2>
-      <p className="mt-4 max-w-[560px] text-lg leading-7 text-soft">
+      <SectionHead kicker="Templates" title="Three templates, all live">
         Each one runs on Gno.land right now. Open it, use it, then copy the code that served it.
-      </p>
+      </SectionHead>
       <TemplateGrid sources={sources} />
     </section>
   );
@@ -93,7 +93,7 @@ export function TemplateGrid({ sources }: { sources: Sources }) {
             <li key={slug}>
               <Link
                 href={`/templates/${slug}`}
-                className="group flex h-full flex-col rounded-[14px] border border-line bg-panel transition-colors duration-200 hover:border-line-strong"
+                className="group flex h-full flex-col glass rounded-[14px] border transition-colors duration-200 hover:border-oven/40"
               >
                 <div className="min-h-[188px] border-b border-line p-5">
                   <Preview slug={slug} source={sources[slug]} />

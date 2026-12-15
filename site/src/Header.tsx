@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { connect, disconnect, errorMessage, useWallet } from '../../starter/web/src/wallet';
-import { networks, REPO } from './config';
+import { networks, REPO, templates } from './config';
+import { Logo } from './icons';
 import { useNetwork } from './network';
 import { Link } from './router';
 
@@ -21,14 +22,17 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-20 bg-linear-to-b from-black via-black/90 to-black/0">
-      <div className="shell flex h-[58px] items-center gap-6">
-        <Link href="/" className="flex h-11 items-center gap-2 text-lg font-medium tracking-[-0.4px]">
-          <img src="/icon.svg" alt="" width="20" height="20" />
+    <header className="sticky top-0 z-20 bg-linear-to-b from-page/85 via-page/45 to-page/0">
+      <div className="shell relative flex h-[58px] items-center gap-6">
+        <Link href="/" className="flex h-11 items-center gap-2 text-lg font-semibold tracking-[-0.4px]">
+          <Logo className="size-5 text-oven" />
           Sourdough
         </Link>
-        <nav className="hidden flex-1 items-center gap-6 text-sm text-soft md:flex">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm text-ink/75 lg:flex">
           <Link href="/templates" className="flex h-11 items-center hover:text-ink">Templates</Link>
+          {templates.map(({ slug, name }) => (
+            <Link key={slug} href={`/templates/${slug}`} className="flex h-11 items-center hover:text-ink">{name}</Link>
+          ))}
           <a href={`https://github.com/${REPO}`} className="flex h-11 items-center hover:text-ink">GitHub</a>
         </nav>
         <label className="ml-auto flex items-center text-sm text-soft">
@@ -39,7 +43,7 @@ export function Header() {
               disconnect();
               choose(event.target.value);
             }}
-            className="h-11 bg-black pr-1 hover:text-ink"
+            className="h-11 bg-transparent pr-1 hover:text-ink [&>option]:bg-panel"
           >
             {networks.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
           </select>
@@ -47,7 +51,7 @@ export function Header() {
         <button
           onClick={toggle}
           title={address && 'Disconnect'}
-          className="hidden h-10 rounded-2xl border border-line-strong px-4 text-sm font-semibold transition-colors duration-200 hover:bg-ink hover:text-[#030303] md:block"
+          className="hidden h-10 rounded-full border border-line-strong px-4 text-sm font-semibold transition-colors duration-200 hover:bg-ink hover:text-[#030303] md:block"
         >
           {address ? `${address.slice(0, 7)}...${address.slice(-4)}` : 'Connect wallet'}
         </button>
@@ -55,13 +59,13 @@ export function Header() {
           aria-expanded={menu}
           aria-controls="phone-menu"
           onClick={() => setMenu(!menu)}
-          className="h-11 rounded-2xl border border-line-strong px-4 text-sm font-semibold md:hidden"
+          className="h-11 rounded-full border border-line-strong px-4 text-sm font-semibold lg:hidden"
         >
           {menu ? 'Close' : 'Menu'}
         </button>
       </div>
       {menu && (
-        <nav id="phone-menu" className="shell grid border-b border-line bg-black pb-4 md:hidden" onClick={() => setMenu(false)}>
+        <nav id="phone-menu" className="shell grid border-b border-line bg-page pb-4 lg:hidden" onClick={() => setMenu(false)}>
           <Link href="/templates" className="flex h-12 items-center text-lg">Templates</Link>
           {['guestbook', 'poll', 'members'].map((slug) => (
             <Link key={slug} href={`/templates/${slug}`} className="flex h-11 items-center pl-4 text-soft capitalize">{slug}</Link>

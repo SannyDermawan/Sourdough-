@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SectionHead } from './SectionHead';
 
 const STAGES = [
   {
@@ -36,7 +37,7 @@ export function HowItWorks() {
 
   return (
     <section className="shell py-24 md:py-32">
-      <h2 className="h2">How it works</h2>
+      <SectionHead kicker="Three steps" title="How it works" />
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         <ol className="grid gap-6 lg:gap-[22vh] lg:py-[12vh]">
           {STAGES.map((stage, index) => (
@@ -47,7 +48,7 @@ export function HowItWorks() {
               }}
               data-index={index}
               data-active={active === index || undefined}
-              className="rounded-[14px] border border-line bg-panel p-5 transition-colors duration-300 lg:border-transparent lg:bg-transparent lg:p-0 lg:opacity-40 lg:data-active:opacity-100"
+              className="glass rounded-[14px] border p-5 transition-colors duration-300 lg:border-transparent lg:bg-none lg:bg-transparent lg:shadow-none lg:p-0 lg:opacity-40 lg:data-active:opacity-100"
             >
               <p className="font-mono text-sm text-oven">0{index + 1}</p>
               <h3 className="mt-2 text-2xl leading-8">
@@ -64,7 +65,7 @@ export function HowItWorks() {
           ))}
         </ol>
         <div className="hidden lg:block">
-          <div className="sticky top-[calc(50vh-160px)] relative h-[320px] rounded-3xl border border-line bg-panel p-8">
+          <div className="sticky top-[calc(50vh-160px)] relative h-[320px] glass rounded-3xl border p-8">
             <div className="flex gap-2">
               {STAGES.map((stage, index) => (
                 <span

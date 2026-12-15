@@ -2,7 +2,7 @@
 
 Try an app running on Gno.land, then copy its exact on-chain code into your own project.
 
-![Sourdough start page: a dark loaf with three slices, one per live template](docs/images/hero.png)
+![Sourdough start page: a night sky with the Milky Way over mountains, a centered headline and three cards, one per live template](docs/images/hero.png)
 
 ## For judges, 30 seconds
 
@@ -131,9 +131,9 @@ registers the three templates and their hashes in the catalog, records every tra
 
 - [Gno.land](https://gno.land) packages `p/nt/avl/v0` and `p/nt/markdown/sanitize/v0`, and the Gno toolchain (Apache 2.0).
 - [Adena](https://adena.app) wallet API.
-- React, Vite, Tailwind CSS, three.js and React Three Fiber (MIT).
-- Fonts: Instrument Serif and Geist, Geist Mono (SIL Open Font License), self-hosted via Fontsource.
-- The loaf is drawn in code with three.js ([site/src/Loaf.tsx](site/src/Loaf.tsx)).
+- React, Vite and Tailwind CSS (MIT).
+- Fonts: Geist, Inter and JetBrains Mono (SIL Open Font License), self-hosted via Fontsource.
+- The night sky is generated in code with numpy and Pillow ([site/scripts/make-sky.py](site/scripts/make-sky.py)); it is not a photo and is not taken from any other site.
 
 Built for the Gnome Tavern hackathon. Not affiliated with Gno.land or NewTendermint.
 
