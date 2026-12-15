@@ -1,0 +1,21 @@
+{
+  "name": "my-sourdough-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite web --open",
+    "build": "tsc -p web && vite build web",
+    "preview": "vite preview web"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0"
+  }
+}

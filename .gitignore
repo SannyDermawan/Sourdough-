@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.env*
+.vercel/
+
+# Third-party reference captures and comparisons: internal research only
+/docs/design/references/
+/docs/design/qa/
+/referensi-ui/
+/out/
+
+# Local tooling and session notes
+/.claude/
+/HANDOFF.md
+/.local/

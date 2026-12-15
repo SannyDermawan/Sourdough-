@@ -1,0 +1,13 @@
+{
+  "name": "sourdough",
+  "version": "0.1.0",
+  "description": "Copy a live Gno.land app and make it yours.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "sourdough": "bin/sourdough.js" },
+  "files": ["bin", "lib", "starter"],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

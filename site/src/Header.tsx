@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { connect, disconnect, errorMessage, useWallet } from '../../starter/web/src/wallet';
+import { networks, REPO } from './config';
+import { useNetwork } from './network';
+import { Link } from './router';
+
+export function Header() {
+  const { network, choose } = useNetwork();
+  const address = useWallet();
+  const [problem, setProblem] = useState('');
+
+  async function toggle() {
+    setProblem('');
+    if (address) return disconnect();
+    try {
+      await connect(network.id, 'Sourdough');
+    } catch (error) {
+      setProblem(errorMessage(error));
+    }
+  }
+
+  return (
+    <header className="sticky top-0 z-20 bg-linear-to-b from-black via-black/90 to-black/0">
+      <div className="shell flex h-[58px] items-center gap-6">
+        <Link href="/" className="flex h-11 items-center gap-2 text-lg font-medium tracking-[-0.4px]">
+          <img src="/icon.svg" alt="" width="20" height="20" />
+          Sourdough
+        </Link>
+        <nav className="hidden flex-1 items-center gap-6 text-sm text-soft md:flex">
+          <Link href="/templates/guestbook" className="flex h-11 items-center hover:text-ink">Guestbook</Link>
+          <a href={`https://github.com/${REPO}`} className="flex h-11 items-center hover:text-ink">GitHub</a>
+        </nav>
+        <label className="ml-auto flex items-center text-sm text-soft">
+          <span className="sr-only">Network</span>
+          <select
+            value={network.id}
+            onChange={(event) => {
+              disconnect();
+              choose(event.target.value);
+            }}
+            className="h-11 bg-black pr-1 hover:text-ink"
+          >
+            {networks.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </label>
+        <button
+          onClick={toggle}
+          title={address && 'Disconnect'}
+          className="hidden h-10 rounded-2xl border border-line-strong px-4 text-sm font-semibold transition-colors duration-200 hover:bg-ink hover:text-[#030303] md:block"
+        >
+          {address ? `${address.slice(0, 7)}...${address.slice(-4)}` : 'Connect wallet'}
+        </button>
+      </div>
+      {problem && (
+        <p role="alert" className="shell pb-2 text-right text-sm text-soft">
+          {problem}{' '}
+          <button onClick={() => setProblem('')} className="h-11 text-ink underline underline-offset-4">Dismiss</button>
+        </p>
+      )}
+    </header>
+  );
+}
