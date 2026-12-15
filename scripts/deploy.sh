@@ -112,8 +112,14 @@ for NAME in $(admin packages); do
   fi
   send "deploy $NAME" addpkg -pkgpath "$PKGPATH" -pkgdir "$BUILD/$NAME"
   admin record-package "$NETWORK" "$ADDRESS" "$NAME" "$TX_HASH" "$TX_HEIGHT"
-  # Packages are usable a few seconds after they are added.
-  for _ in 1 2 3 4 5 6 7 8 9 10; do admin exists "$NETWORK" "$PKGPATH" && break; sleep 2; done
+  # Packages are usable a few seconds after they are added. Testnet checks new packages first.
+  LIVE=""
+  for _ in $(seq 1 45); do admin exists "$NETWORK" "$PKGPATH" && { LIVE=1; break; }; sleep 2; done
+  if [ -z "$LIVE" ]; then
+    echo "$NAME was sent but is not readable yet. If testnet refused it, the reason is at https://gpas.latest.testnets.gno.land" >&2
+    echo "Run the same command again in a minute: finished steps are skipped." >&2
+    exit 1
+  fi
 done
 
 CATALOG="$(admin path "$ADDRESS" catalog)"
@@ -138,4 +144,9 @@ echo
 echo
 echo "Done. Spent about $(awk -v u="$TOTAL_SPENT" 'BEGIN { printf "%.6f", u / 1000000 }') GNOT in this run."
 echo "Catalog: $GNOWEB/${CATALOG#gno.land/}"
-echo "Updated: lib/catalog.js, deployments/$NETWORK.json, site/src/snapshot.json. Commit and push them."
+if [ "$NETWORK" = dev ]; then
+  echo "Updated lib/catalog.js for the local chain."
+else
+  echo "Updated: lib/catalog.js, deployments/$NETWORK.json, site/src/snapshot.json. Commit and push them:"
+  echo "  git add lib/catalog.js deployments site/src/snapshot.json && git commit -m \"Deploy to $NETWORK\" && git push"
+fi
