@@ -1,5 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import Guestbook from '../../starter/apps/guestbook';
+import Members from '../../starter/apps/members';
+import Poll from '../../starter/apps/poll';
 import { Code } from './Code';
 import { copyCommand, templates } from './config';
 import { CopyCommand } from './Copy';
@@ -7,7 +9,8 @@ import { CheckIcon, DesktopIcon, PhoneIcon, ReloadIcon, TabletIcon } from './ico
 import { navigate, useUrl } from './router';
 import { useTemplate, type TemplateSource } from './useTemplate';
 
-const apps = { guestbook: Guestbook };
+export const apps = { guestbook: Guestbook, poll: Poll, members: Members };
+export type Slug = keyof typeof apps;
 const sizes = [
   { name: 'Desktop', width: 1280, Icon: DesktopIcon },
   { name: 'Tablet', width: 768, Icon: TabletIcon },
@@ -15,7 +18,7 @@ const sizes = [
 ];
 const tabs = ['preview', 'code'];
 
-export function TemplatePage({ slug }: { slug: keyof typeof apps }) {
+export function TemplatePage({ slug }: { slug: Slug }) {
   const info = templates.find((item) => item.slug === slug)!;
   const App = apps[slug];
   const source = useTemplate(slug);
@@ -137,7 +140,7 @@ function Files({ source }: { source: TemplateSource }) {
   );
 }
 
-function Proof({ source: { template, network, reload } }: { source: TemplateSource }) {
+export function Proof({ source: { template, network, reload } }: { source: TemplateSource }) {
   const { entry, hash, checks, expected, state, height } = template;
   const matches = hash === entry?.hash;
   return (

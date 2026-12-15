@@ -27,7 +27,7 @@ export function Header() {
           Sourdough
         </Link>
         <nav className="hidden flex-1 items-center gap-6 text-sm text-soft md:flex">
-          <Link href="/templates/guestbook" className="flex h-11 items-center hover:text-ink">Guestbook</Link>
+          <Link href="/templates" className="flex h-11 items-center hover:text-ink">Templates</Link>
           <a href={`https://github.com/${REPO}`} className="flex h-11 items-center hover:text-ink">GitHub</a>
         </nav>
         <label className="ml-auto flex items-center text-sm text-soft">

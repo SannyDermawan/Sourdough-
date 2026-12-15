@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
@@ -127,4 +127,12 @@ test('rejects file names that escape the folder', async () => {
 
 test('ownModule needs a module line', () => {
   assert.throws(() => ownModule('gno = "0.9"', 'gno.land/r/x/y'), UserError);
+});
+
+test('every template has a contract and a starter app', async () => {
+  const { TEMPLATES } = await import('../scripts/admin.mjs');
+  for (const slug of Object.keys(TEMPLATES)) {
+    await access(new URL(`../contracts/${slug}/${slug}.gno`, import.meta.url));
+    await access(new URL(`../starter/apps/${slug}.tsx`, import.meta.url));
+  }
 });

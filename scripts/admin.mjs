@@ -149,14 +149,17 @@ const commands = {
   snapshot: async (...ids) => snapshot(ids.length ? ids : ['onyx-1', 'gnoland-1']),
 };
 
-const [command, ...args] = process.argv.slice(2);
-if (!commands[command]) {
-  console.error(`Usage: node scripts/admin.mjs <${Object.keys(commands).join('|')}> ...`);
-  process.exit(2);
-}
-try {
-  await commands[command](...args);
-} catch (error) {
-  console.error(error.message);
-  process.exit(1);
+// Runs only as a script, so tests can import the constants above.
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const [command, ...args] = process.argv.slice(2);
+  if (!commands[command]) {
+    console.error(`Usage: node scripts/admin.mjs <${Object.keys(commands).join('|')}> ...`);
+    process.exit(2);
+  }
+  try {
+    await commands[command](...args);
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
 }

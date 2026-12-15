@@ -9,33 +9,70 @@ import { hashSource } from '../../lib/source.js';
 const SITE = process.env.SITE_URL ?? 'http://localhost:5173';
 const PKG = 'gno.land/r/test/guestbook';
 const ADDRESS = 'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5';
-const contract = new URL('../../contracts/guestbook/', import.meta.url);
-const files = readdirSync(contract).sort().map((name) => ({ name, body: readFileSync(new URL(name, contract)) }));
+const SLUGS = ['guestbook', 'poll', 'members'];
+const read = (slug) => {
+  const dir = new URL(`../../contracts/${slug}/`, import.meta.url);
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map(({ name }) => name)
+    .sort()
+    .map((name) => ({ name, body: readFileSync(new URL(name, dir)) }));
+};
+const sources = Object.fromEntries(SLUGS.map((slug) => [slug, read(slug)]));
+const files = sources.guestbook;
 
 let browser, page, node;
 
 before(async () => {
-  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
+  browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: process.env.BROWSER_CHANNEL ?? 'msedge' },
+  );
 });
 after(() => browser.close());
 
 function answer({ method, params }) {
   if (method === 'status') return { sync_info: { latest_block_height: String(node.height) } };
   const data = Buffer.from(params.data, 'base64').toString();
+  const slug = SLUGS.find((name) => data === `gno.land/r/test/${name}` || data.startsWith(`gno.land/r/test/${name}/`) || data.startsWith(`gno.land/r/test/${name}:`));
   let text;
-  if (params.path === 'vm/qrender' && data.startsWith(PKG)) {
-    text = JSON.stringify({ total: node.entries.length, page: 1, pages: 1, entries: node.entries });
+  if (params.path === 'vm/qrender' && slug) {
+    const path = data.slice(data.indexOf(':') + 1);
+    if (slug === 'guestbook') text = JSON.stringify({ total: node.entries.length, page: 1, pages: 1, entries: node.entries });
+    if (slug === 'poll') {
+      const vote = path.match(/^vote\/(\d+)\//);
+      text = vote ? JSON.stringify({ option: node.votes[vote[1]] ?? -1 }) : JSON.stringify({ total: node.polls.length, page: 1, pages: 1, height: node.height, polls: node.polls });
+    }
+    if (slug === 'members') {
+      text = path.startsWith('who/') ? JSON.stringify(node.members.find((member) => member.address === path.slice(4)) ?? null) : JSON.stringify({ total: node.members.length, page: 1, pages: 1, members: node.members });
+    }
   } else if (params.path === 'vm/qrender') {
-    const templates = [{ slug: 'guestbook', version: '1.0.0', path: PKG, hash: node.hash, summary: 'x', height: 1 }];
-    text = JSON.stringify({ total: 1, page: 1, pages: 1, templates });
+    const templates = SLUGS.map((name) => ({ slug: name, version: '1.0.0', path: `gno.land/r/test/${name}`, hash: node.hashes[name], summary: 'x', height: 1 }));
+    text = JSON.stringify({ total: templates.length, page: 1, pages: 1, templates });
   } else {
-    text = data === PKG ? files.map(({ name }) => name).join('\n') : files.find(({ name }) => data === `${PKG}/${name}`).body;
+    const name = SLUGS.find((item) => data === `gno.land/r/test/${item}`);
+    if (name) text = sources[name].map((file) => file.name).join('\n');
+    else {
+      const [, item, file] = data.match(/^gno\.land\/r\/test\/(\w+)\/(.+)$/);
+      text = sources[item].find(({ name: fileName }) => fileName === file).body;
+    }
   }
   return { response: { ResponseBase: { Data: Buffer.from(text).toString('base64') } } };
 }
 
 beforeEach(async (context) => {
-  node = { up: true, height: 100, entries: [{ id: 1, author: ADDRESS, message: '<b>hello</b>', height: 9 }], hash: await hashSource(files) };
+  const hashes = Object.fromEntries(await Promise.all(SLUGS.map(async (slug) => [slug, await hashSource(sources[slug])])));
+  node = {
+    up: true,
+    height: 100,
+    entries: [{ id: 1, author: ADDRESS, message: '<b>hello</b>', height: 9 }],
+    polls: [{ id: 1, author: ADDRESS, question: 'Rye or spelt?', options: ['Rye', 'Spelt'], counts: [1, 0], created: 10, closes: 500, closed: false }],
+    votes: {},
+    members: [{ address: ADDRESS, name: 'oven', joined: 5 }],
+    hashes,
+    set hash(value) {
+      this.hashes.guestbook = value;
+    },
+  };
   const session = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] });
   page = await session.newPage();
   await page.route(/26657|rpc\./, (route) => {
@@ -156,4 +193,53 @@ test('explains a missing wallet', async () => {
   await page.goto(SITE);
   await page.getByRole('button', { name: 'Connect wallet' }).click();
   await see('Adena is not installed');
+});
+
+test('votes in a poll without a wallet, labelled as a simulation', async () => {
+  await page.goto(`${SITE}/templates/poll`);
+  await see('Rye or spelt?');
+  await page.getByRole('button', { name: /^Rye/ }).click();
+  await see('Your vote is a simulation, not saved on-chain');
+  await see('2 votes');
+});
+
+test('checks poll options before sending', async () => {
+  await page.goto(`${SITE}/templates/poll`);
+  await see('Rye or spelt?');
+  await page.getByLabel('Ask a question').fill('Which day?');
+  await page.getByLabel('Option 1').fill('Friday');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await see('Add at least two options.');
+  await page.getByLabel('Option 2').fill('FRIDAY');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await see('Each option must be different.');
+});
+
+test('votes through Adena with the option index', async () => {
+  await wallet(success);
+  await page.goto(`${SITE}/templates/poll`);
+  await page.getByRole('button', { name: 'Connect wallet' }).click();
+  await see('Rye or spelt?');
+  await page.getByRole('button', { name: /^Spelt/ }).click();
+  await see('Confirmed on-chain');
+  const calls = await page.evaluate(() => window.calls);
+  assert.deepEqual(calls.at(-1)[1].value, { caller: ADDRESS, send: '', pkg_path: 'gno.land/r/test/poll', func: 'Vote', args: ['1', '1'] });
+});
+
+test('joins the member list without a wallet and refuses a taken name', async () => {
+  await page.goto(`${SITE}/templates/members`);
+  await see('oven');
+  await page.getByLabel('Choose a name').fill('oven');
+  await page.getByRole('button', { name: 'Join', exact: true }).click();
+  await see('That name is taken.');
+  await page.getByLabel('Choose a name').fill('dana');
+  await page.getByRole('button', { name: 'Join', exact: true }).click();
+  await see('You. Simulation, not saved on-chain');
+});
+
+test('verifies Poll and Members sources too', async () => {
+  for (const slug of ['poll', 'members']) {
+    await page.goto(`${SITE}/templates/${slug}`);
+    await see('Matches on-chain source');
+  }
 });
