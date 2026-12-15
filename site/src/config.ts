@@ -11,10 +11,11 @@ const live = Object.values(NETWORKS).filter(
 /** Before the first deploy no catalog is set; testnet is shown and reads as unavailable. */
 export const networks = live.length ? live : [NETWORKS['onyx-1']];
 
+/** estimate: GNOT to deploy a copy, simulated on a local Gno chain at 1 ugnot per 1,000 gas. Mostly the storage deposit. */
 export const templates = [
-  { slug: 'guestbook', name: 'Guestbook', summary: 'Leave a message that lives on-chain.', ready: true, unit: 'message' },
-  { slug: 'poll', name: 'Poll', summary: 'One address, one vote, final when the poll closes.', ready: true, unit: 'poll' },
-  { slug: 'members', name: 'Members', summary: 'A public list that members manage themselves.', ready: true, unit: 'member' },
+  { slug: 'guestbook', name: 'Guestbook', summary: 'Leave a message that lives on-chain.', ready: true, unit: 'message', estimate: 1.3 },
+  { slug: 'poll', name: 'Poll', summary: 'One address, one vote, final when the poll closes.', ready: true, unit: 'poll', estimate: 1.9 },
+  { slug: 'members', name: 'Members', summary: 'A public list that members manage themselves.', ready: true, unit: 'member', estimate: 1.8 },
 ];
 
 export type CopyOptions = { folder?: string; title?: string; accent?: string };

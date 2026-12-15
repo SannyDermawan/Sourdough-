@@ -27,9 +27,9 @@ function Landing() {
     <main>
       <Hero counts={counts} />
       <TryIt source={sources.guestbook} />
-      <TemplateCards sources={sources} />
       <MakeItYours />
       <HowItWorks />
+      <TemplateCards sources={sources} />
       <section className="shell grid gap-10 py-24 md:py-32 lg:grid-cols-[1fr_360px]">
         <div>
           <h2 className="h2">Check before you copy</h2>

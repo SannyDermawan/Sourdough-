@@ -8,6 +8,7 @@ export function Header() {
   const { network, choose } = useNetwork();
   const address = useWallet();
   const [problem, setProblem] = useState('');
+  const [menu, setMenu] = useState(false);
 
   async function toggle() {
     setProblem('');
@@ -50,7 +51,25 @@ export function Header() {
         >
           {address ? `${address.slice(0, 7)}...${address.slice(-4)}` : 'Connect wallet'}
         </button>
+        <button
+          aria-expanded={menu}
+          aria-controls="phone-menu"
+          onClick={() => setMenu(!menu)}
+          className="h-11 rounded-2xl border border-line-strong px-4 text-sm font-semibold md:hidden"
+        >
+          {menu ? 'Close' : 'Menu'}
+        </button>
       </div>
+      {menu && (
+        <nav id="phone-menu" className="shell grid border-b border-line bg-black pb-4 md:hidden" onClick={() => setMenu(false)}>
+          <Link href="/templates" className="flex h-12 items-center text-lg">Templates</Link>
+          {['guestbook', 'poll', 'members'].map((slug) => (
+            <Link key={slug} href={`/templates/${slug}`} className="flex h-11 items-center pl-4 text-soft capitalize">{slug}</Link>
+          ))}
+          <a href={`https://github.com/${REPO}`} className="flex h-12 items-center text-lg">GitHub</a>
+          <p className="pt-2 text-sm text-muted">To send real transactions, open this site on a computer with the Adena extension.</p>
+        </nav>
+      )}
       {problem && (
         <p role="alert" className="shell pb-2 text-right text-sm text-soft">
           {problem}{' '}

@@ -99,7 +99,7 @@ export function TemplatePage({ slug }: { slug: Slug }) {
             </div>
           )}
         </div>
-        <Proof source={source} />
+        <Proof source={source} estimate={info.estimate} />
       </div>
     </main>
   );
@@ -140,7 +140,7 @@ function Files({ source }: { source: TemplateSource }) {
   );
 }
 
-export function Proof({ source: { template, network, reload } }: { source: TemplateSource }) {
+export function Proof({ source: { template, network, reload }, estimate }: { source: TemplateSource; estimate?: number }) {
   const { entry, hash, checks, expected, state, height } = template;
   const matches = hash === entry?.hash;
   return (
@@ -157,6 +157,11 @@ export function Proof({ source: { template, network, reload } }: { source: Templ
               </a>
             </Fact>
             <Fact name="Hash in the catalog"><code className="font-mono text-[13px] break-all">{entry.hash}</code></Fact>
+            {estimate && (
+              <Fact name="Deploying a copy">
+                About {estimate} GNOT, simulated on a local chain. The deploy script simulates again on your network before it asks.
+              </Fact>
+            )}
           </>
         )}
       </dl>

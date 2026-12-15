@@ -50,7 +50,14 @@ export function HowItWorks() {
               className="rounded-[14px] border border-line bg-panel p-5 transition-colors duration-300 lg:border-transparent lg:bg-transparent lg:p-0 lg:opacity-40 lg:data-active:opacity-100"
             >
               <p className="font-mono text-sm text-oven">0{index + 1}</p>
-              <h3 className="mt-2 text-2xl leading-8">{stage.title}</h3>
+              <h3 className="mt-2 text-2xl leading-8">
+                <button
+                  onClick={() => items.current[index]?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+                  className="text-left hover:text-oven"
+                >
+                  {stage.title}
+                </button>
+              </h3>
               <p className="mt-3 max-w-[480px] text-[17px] leading-7 text-soft">{stage.text}</p>
               <p className="mt-3 text-sm text-muted lg:hidden">{stage.detail}</p>
             </li>
