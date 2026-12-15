@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { connect, disconnect, errorMessage, useWallet } from '../../starter/web/src/wallet';
 import { networks, REPO, templates } from './config';
 import { Logo } from './icons';
@@ -10,6 +10,15 @@ export function Header() {
   const address = useWallet();
   const [problem, setProblem] = useState('');
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Clear over the sky at the top; frosted once content scrolls underneath, so the nav never collides with headings.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   async function toggle() {
     setProblem('');
@@ -22,7 +31,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-20 bg-linear-to-b from-page/85 via-page/45 to-page/0">
+    <header className={`sticky top-0 z-20 border-b transition-colors duration-200 ${scrolled ? 'border-line/70 bg-page/80 backdrop-blur-md' : 'border-transparent bg-linear-to-b from-page/70 to-page/0'}`}>
       <div className="shell relative flex h-[58px] items-center gap-6">
         <Link href="/" className="flex h-11 items-center gap-2 text-lg font-semibold tracking-[-0.4px]">
           <Logo className="size-5 text-oven" />
