@@ -87,6 +87,17 @@ send() {
   fee="$(echo "$report" | sed -n 's/.*gas fee: \([0-9]*\)ugnot.*/\1/p')"
   storage="$(echo "$report" | sed -n 's/^STORAGE FEE: *\([0-9]*\)ugnot.*/\1/p')"
   storage="${storage:-0}"
+  # Testnet enables new packages later (GPAS), so its simulation reports no storage for addpkg.
+  # Estimate it from the package size: 100 ugnot per byte, doubled for what the chain adds.
+  local prev="" arg
+  for arg in "$@"; do
+    if [ "$prev" = -pkgdir ]; then
+      local bytes
+      bytes="$(cat "$arg"/* | wc -c)"
+      [ "$storage" -lt $((bytes * 200)) ] && storage=$((bytes * 200))
+    fi
+    prev="$arg"
+  done
   [ -n "$gas" ] && [ -n "$fee" ] || { echo "$report" >&2; echo "Could not read the simulation of $label." >&2; exit 1; }
   local cost=$((fee + 1 + storage))
   printf '%s: gas fee %s ugnot + storage deposit %s ugnot = %s GNOT\n' "$label" "$((fee + 1))" "$storage" "$(awk -v u="$cost" 'BEGIN { printf "%.6f", u / 1000000 }')"

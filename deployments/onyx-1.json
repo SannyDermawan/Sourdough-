@@ -1,0 +1,54 @@
+{
+  "network": "onyx-1",
+  "address": "g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf",
+  "packages": {
+    "crumb": {
+      "path": "gno.land/p/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/crumb",
+      "tx": "WYKIapkahQQRUFNZL5IbHKX+mmutLZmKcKyO3oX6IJY=",
+      "height": 1932714
+    },
+    "guestbook": {
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/guestbook",
+      "tx": "mit23VeoPiZtLpbGzvOiK0DTsvirwGb4QI3W+Y15F3k=",
+      "height": 1932728
+    },
+    "poll": {
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/poll",
+      "tx": "Fn9cE6F/iWhpZyM1YHhMZWsqLDnElYh0OcyuRBuCYmo=",
+      "height": 1932743
+    },
+    "members": {
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/members",
+      "tx": "tF9Y01FeItfWqbmVvV/uxeSegYUUiedelOxKk9z9Cpk=",
+      "height": 1932757
+    },
+    "catalog": {
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/catalog",
+      "tx": "DxwgExCFswLYiu4ckvkW5b1kNk+Zl3QsX8DDFfL4C5I=",
+      "height": 1932767
+    }
+  },
+  "templates": {
+    "guestbook": {
+      "version": "1.0.0",
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/guestbook",
+      "hash": "e824ce7db799f05691a71d318bea57db9f6e50c38db46a31d5ed8b339f80bcb7",
+      "tx": "AlGlxMr7HD6/t0jF2hsm8E3gvWykvCz70rixYMyWRU4=",
+      "height": 1932781
+    },
+    "poll": {
+      "version": "1.0.0",
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/poll",
+      "hash": "268794c087de74a7797a30058b45b9a7372e374f25353545e8e1a9ea7076e683",
+      "tx": "pbTspamePcrNEjfGgzkfh5pUdovlzIiiVdgr7jxo1lE=",
+      "height": 1932785
+    },
+    "members": {
+      "version": "1.0.0",
+      "path": "gno.land/r/g1c4vr436thqf0rz0m6fakgv5u8l7djyal29qszf/sourdough/members",
+      "hash": "e1033a208a43d7d45aa3cb791d13064954f4d6fcf670f40205638b4f24548747",
+      "tx": "0jP1nsFEUehmnrxxh0/jdhGye5j0nzgwKMrlZ362Reo=",
+      "height": 1932799
+    }
+  }
+}
